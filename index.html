@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khalid Bekhet - Interactive Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .cairo { font-family: 'Cairo', sans-serif; }
+        .inter { font-family: 'Inter', sans-serif; }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #e0e7ff;
+            border-radius: 2px;
+        }
+        .timeline-item {
+            position: relative;
+            width: 50%;
+        }
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 3rem;
+            text-align: right;
+        }
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 3rem;
+            text-align: left;
+        }
+        .timeline-dot {
+            content: '';
+            position: absolute;
+            top: 1.25rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            border: 4px solid #ffffff;
+            box-shadow: 0 0 0 3px #3b82f6;
+        }
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -10px;
+            transform: translateX(50%);
+        }
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+            transform: translateX(-50%);
+        }
+        /* Modal styles */
+        .modal {
+            transition: opacity 0.25s ease;
+        }
+        .modal-content {
+            transition: transform 0.25s ease;
+        }
+        [dir="rtl"] .timeline-item:nth-child(odd) {
+            text-align: right;
+        }
+        [dir="rtl"] .timeline-item:nth-child(even) {
+            text-align: right;
+        }
+        /* Animation styles */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Language Switcher -->
+    <div class="fixed top-4 right-4 z-50">
+        <button id="lang-switcher" class="bg-white px-4 py-2 rounded-full shadow-lg text-blue-600 font-semibold hover:bg-gray-200 transition">
+            العربية
+        </button>
+    </div>
+
+    <!-- Header Section -->
+    <header class="gradient-bg text-white text-center py-20 px-4">
+        <img src="https://i.postimg.cc/YCC7J5V1/2025-07-10-at-7-45-35-PM.png" alt="Khalid Bekhet" class="w-36 h-36 mx-auto rounded-full border-4 border-white shadow-lg mb-4 object-cover">
+        <h1 class="text-4xl md:text-5xl font-bold" data-lang-en="Khalid Bekhet" data-lang-ar="خالد بخيت">Khalid Bekhet</h1>
+        <p class="text-xl md:text-2xl mt-2 text-blue-200" data-lang-en="Digital Marketing Manager & AI Automation Specialist" data-lang-ar="مدير التسويق الرقمي وأخصائي أتمتة الذكاء الاصطناعي">Digital Marketing Manager & AI Automation Specialist</p>
+        <div class="mt-6 flex justify-center space-x-6">
+            <a href="mailto:khalid25bakhit@gmail.com" class="text-white hover:text-blue-200 transition" aria-label="Email">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/khalid-bekhet-833381298/" target="_blank" class="text-white hover:text-blue-200 transition" aria-label="LinkedIn">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12">
+        <!-- Key Achievements Section -->
+        <section id="achievements" class="mb-20 fade-in-section">
+            <h2 class="text-3xl font-bold text-center mb-10" data-lang-en="Performance Highlights" data-lang-ar="أبرز الإنجازات">Performance Highlights</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg text-center card-hover">
+                    <div class="text-blue-600 text-4xl mb-2">🚀</div>
+                    <p class="text-lg font-semibold" data-lang-en="Social Reach" data-lang-ar="الانتشار الاجتماعي">Social Reach</p>
+                    <p class="text-4xl font-bold text-blue-600" data-count="1940000">0</p>
+                    <p class="text-gray-500" data-lang-en="LinkedIn Impressions" data-lang-ar="ظهور على لينكدإن">LinkedIn Impressions</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg text-center card-hover">
+                    <div class="text-blue-600 text-4xl mb-2">⚡️</div>
+                    <p class="text-lg font-semibold" data-lang-en="Site Speed" data-lang-ar="سرعة الموقع">Site Speed</p>
+                    <p class="text-4xl font-bold text-blue-600" data-count="100">0</p>
+                    <p class="text-gray-500" data-lang-en="Desktop PageSpeed Score" data-lang-ar="تقييم PageSpeed لسطح المكتب">Desktop PageSpeed Score</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg text-center card-hover">
+                    <div class="text-blue-600 text-4xl mb-2">📈</div>
+                    <p class="text-lg font-semibold" data-lang-en="Search Visibility" data-lang-ar="ظهور البحث">Search Visibility</p>
+                    <p class="text-4xl font-bold text-blue-600" data-count="3710000">0</p>
+                    <p class="text-gray-500" data-lang-en="Impressions on Google" data-lang-ar="ظهور على جوجل">Impressions on Google</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg text-center card-hover">
+                    <div class="text-blue-600 text-4xl mb-2">💸</div>
+                    <p class="text-lg font-semibold" data-lang-en="Ad Efficiency" data-lang-ar="كفاءة الإعلانات">Ad Efficiency</p>
+                    <p class="text-4xl font-bold text-blue-600" data-count="56">0<span class="text-2xl">%</span></p>
+                    <p class="text-gray-500" data-lang-en="Lower Cost Per Result" data-lang-ar="تكلفة أقل لكل نتيجة">Lower Cost Per Result</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Timeline Section -->
+        <section id="experience" class="mb-20 fade-in-section">
+            <h2 class="text-3xl font-bold text-center mb-16" data-lang-en="Experience & Timeline" data-lang-ar="الخبرة والمسار الزمني">Experience & Timeline</h2>
+            <div class="relative timeline">
+                <div class="timeline-item mb-8">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                        <p class="text-sm text-gray-500" data-lang-en="Jan 2024 - Present" data-lang-ar="يناير 2024 - حتى الآن">Jan 2024 - Present</p>
+                        <h3 class="text-xl font-bold text-blue-700" data-lang-en="Digital Marketing Manager & AI Automation Specialist" data-lang-ar="مدير التسويق الرقمي وأخصائي أتمتة الذكاء الاصطناعي">Digital Marketing Manager & AI Automation Specialist</h3>
+                        <p class="font-semibold text-gray-600" data-lang-en="ToolsWorld.AI" data-lang-ar="ToolsWorld.AI">ToolsWorld.AI</p>
+                        <ul class="mt-2 text-gray-700 list-disc list-inside space-y-1">
+                            <li data-lang-en="Achieved 3.71M impressions & 80.6K clicks on Google." data-lang-ar="تحقيق 3.71 مليون ظهور و 80.6 ألف نقرة على جوجل.">Achieved 3.71M impressions & 80.6K clicks on Google.</li>
+                            <li data-lang-en="Improved Dwell Time by 27% with SEO-optimized templates." data-lang-ar="تحسين مدة بقاء الزائر بنسبة 27% باستخدام قوالب محسّنة.">Improved Dwell Time by 27% with SEO-optimized templates.</li>
+                            <li data-lang-en="Reduced content production time from 3 days to 24 hours." data-lang-ar="تقليل وقت إنتاج المحتوى من 3 أيام إلى 24 ساعة.">Reduced content production time from 3 days to 24 hours.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item mb-8">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                        <p class="text-sm text-gray-500" data-lang-en="Jul 2023 - Present" data-lang-ar="يوليو 2023 - حتى الآن">Jul 2023 - Present</p>
+                        <h3 class="text-xl font-bold text-blue-700" data-lang-en="Instructor" data-lang-ar="مدرب">Instructor</h3>
+                        <p class="font-semibold text-gray-600" data-lang-en="Udemy" data-lang-ar="Udemy">Udemy</p>
+                        <ul class="mt-2 text-gray-700 list-disc list-inside space-y-1">
+                           <li data-lang-en="Launched 'Content Writing & SEO with AI' course." data-lang-ar="إطلاق دورة 'كتابة المحتوى وتحسين محركات البحث بالذكاء الاصطناعي'.">Launched 'Content Writing & SEO with AI' course.</li>
+                           <li data-lang-en="Achieved and maintained a 5.0 instructor rating." data-lang-ar="تحقيق والحفاظ على تقييم 5.0 نجوم كمدرب.">Achieved and maintained a 5.0 instructor rating.</li>
+                           <li data-lang-en="Attracted 100+ new enrollments in the first month." data-lang-ar="جذب أكثر من 100 طالب جديد في الشهر الأول.">Attracted 100+ new enrollments in the first month.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item mb-8">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                        <p class="text-sm text-gray-500" data-lang-en="Oct 2017 - Jan 2023" data-lang-ar="أكتوبر 2017 - يناير 2023">Oct 2017 - Jan 2023</p>
+                        <h3 class="text-xl font-bold text-blue-700" data-lang-en="Digital Marketing Specialist" data-lang-ar="أخصائي تسويق رقمي">Digital Marketing Specialist</h3>
+                        <p class="font-semibold text-gray-600" data-lang-en="My Home Contracting & Supplies" data-lang-ar="My Home للمقاولات والتوريدات">My Home Contracting & Supplies</p>
+                        <ul class="mt-2 text-gray-700 list-disc list-inside space-y-1">
+                           <li data-lang-en="Managed comprehensive SEM, SEO, SMO & email campaigns." data-lang-ar="إدارة حملات شاملة (SEM, SEO, SMO, Email).">Managed comprehensive SEM, SEO, SMO & email campaigns.</li>
+                           <li data-lang-en="Reduced CPC and significantly boosted website traffic." data-lang-ar="خفض تكلفة النقرة وزيادة زيارات الموقع بشكل كبير.">Reduced CPC and significantly boosted website traffic.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                        <p class="text-sm text-gray-500" data-lang-en="Aug 2014 - Oct 2017" data-lang-ar="أغسطس 2014 - أكتوبر 2017">Aug 2014 - Oct 2017</p>
+                        <h3 class="text-xl font-bold text-blue-700" data-lang-en="Founder & CEO" data-lang-ar="مؤسس ورئيس تنفيذي">Founder & CEO</h3>
+                        <p class="font-semibold text-gray-600" data-lang-en="Al Masry Decoration" data-lang-ar="المصري للديكور">Al Masry Decoration</p>
+                         <ul class="mt-2 text-gray-700 list-disc list-inside space-y-1">
+                           <li data-lang-en="Led go-to-market strategies and full P&L management." data-lang-ar="قيادة استراتيجيات دخول السوق وإدارة الأرباح والخسائر.">Led go-to-market strategies and full P&L management.</li>
+                           <li data-lang-en="Built key partnerships with top décor manufacturers." data-lang-ar="بناء شراكات رئيسية مع كبار مصنعي الديكور.">Built key partnerships with top décor manufacturers.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Skills Section -->
+        <section id="skills" class="mb-20 fade-in-section">
+            <h2 class="text-3xl font-bold text-center mb-10" data-lang-en="Skills & Tools" data-lang-ar="المهارات والأدوات">Skills & Tools</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                    <h3 class="text-xl font-bold text-blue-700 mb-3" data-lang-en="Strategy & Analytics" data-lang-ar="الاستراتيجية والتحليلات">Strategy & Analytics</h3>
+                    <div class="space-y-2 text-gray-700">
+                        <p data-lang-en="SEO, SEM, SMO, Content Strategy, Data Analysis" data-lang-ar="تحسين محركات البحث، التسويق عبر محركات البحث، تحسين وسائل التواصل الاجتماعي، استراتيجية المحتوى، تحليل البيانات">SEO, SEM, SMO, Content Strategy, Data Analysis</p>
+                        <p class="font-bold pt-2" data-lang-en="Tools:" data-lang-ar="الأدوات:">Tools:</p>
+                        <p class="text-sm text-gray-600">Google Analytics, GSC, Ahrefs, SEMrush, Moz</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                    <h3 class="text-xl font-bold text-blue-700 mb-3" data-lang-en="Content & Automation" data-lang-ar="المحتوى والأتمتة">Content & Automation</h3>
+                    <div class="space-y-2 text-gray-700">
+                        <p data-lang-en="AI-Driven Marketing, Copywriting, Email Marketing" data-lang-ar="التسويق بالذكاء الاصطناعي، كتابة النصوص الإعلانية، التسويق بالبريد الإلكتروني">AI-Driven Marketing, Copywriting, Email Marketing</p>
+                        <p class="font-bold pt-2" data-lang-en="Tools:" data-lang-ar="الأدوات:">Tools:</p>
+                        <p class="text-sm text-gray-600">SurferSEO, Frase.io, Grammarly, Quillbot</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                    <h3 class="text-xl font-bold text-blue-700 mb-3" data-lang-en="Technical & Leadership" data-lang-ar="التقنية والقيادة">Technical & Leadership</h3>
+                    <div class="space-y-2 text-gray-700">
+                        <p data-lang-en="Web Performance, UX Optimization, Team Leadership" data-lang-ar="أداء الويب، تحسين تجربة المستخدم، قيادة الفريق">Web Performance, UX Optimization, Team Leadership</p>
+                        <p class="font-bold pt-2" data-lang-en="Tools:" data-lang-ar="الأدوات:">Tools:</p>
+                        <p class="text-sm text-gray-600">PageSpeed Insights, GTmetrix, Notion, Trello</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="mb-20 fade-in-section">
+             <h2 class="text-3xl font-bold text-center mb-10" data-lang-en="Certifications" data-lang-ar="الشهادات">Certifications</h2>
+             <div class="max-w-md mx-auto bg-white rounded-xl shadow-lg overflow-hidden md:max-w-2xl card-hover">
+                <div class="md:flex">
+                    <div class="md:flex-shrink-0 flex items-center justify-center p-4 bg-blue-50">
+                        <img class="h-24" src="https://i.postimg.cc/g0Lw8LGt/google-2025-08-04-211758.png" alt="Google Ads Logo">
+                    </div>
+                    <div class="p-8">
+                        <div class="uppercase tracking-wide text-sm text-blue-600 font-semibold" data-lang-en="Google Ads Search Certification" data-lang-ar="شهادة إعلانات البحث من جوجل">Google Ads Search Certification</div>
+                        <a href="https://skillshop.credential.net/63fbc7a9-0cdd-4919-b6f2-9d7a3f568121" target="_blank" class="block mt-1 text-lg leading-tight font-medium text-black hover:underline" data-lang-en="View Credential" data-lang-ar="عرض الشهادة">View Credential</a>
+                        <p class="mt-2 text-gray-500" data-lang-en="Issued: Nov 2023 - Valid until: Nov 2024. Demonstrates expertise in building and optimizing Google Search campaigns." data-lang-ar="صادرة: نوفمبر 2023 - صالحة حتى: نوفمبر 2024. تثبت الخبرة في بناء وتحسين حملات إعلانات البحث على جوجل.">Issued: Nov 2023 - Valid until: Nov 2024. Demonstrates expertise in building and optimizing Google Search campaigns.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case Studies / Portfolio Evidence -->
+        <section id="portfolio" class="fade-in-section">
+            <h2 class="text-3xl font-bold text-center mb-10" data-lang-en="Case Studies & Evidence" data-lang-ar="دراسات حالة وأدلة">Case Studies & Evidence</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover cursor-pointer" onclick="openModal('https://i.postimg.cc/x1258YYz/Screenshot-2025-08-04-184223.png')">
+                    <img src="https://i.postimg.cc/x1258YYz/Screenshot-2025-08-04-184223.png" alt="LinkedIn Organic Growth" class="w-full h-48 object-cover object-top">
+                    <div class="p-4">
+                        <h3 class="font-bold" data-lang-en="LinkedIn Organic Growth" data-lang-ar="النمو العضوي على لينكدإن">LinkedIn Organic Growth</h3>
+                        <p class="text-sm text-gray-600" data-lang-en="Achieved 1.94M impressions & reached 1.17M members." data-lang-ar="تحقيق 1.94 مليون ظهور والوصول إلى 1.17 مليون عضو.">Achieved 1.94M impressions & reached 1.17M members.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover cursor-pointer" onclick="openModal('https://i.postimg.cc/L6PLjf5Y/Achieving-3-71-M-Impressions-on-Google-Search-for-Tools-World-AI-2.jpg')">
+                    <img src="https://i.postimg.cc/L6PLjf5Y/Achieving-3-71-M-Impressions-on-Google-Search-for-Tools-World-AI-2.jpg" alt="Google Search Console Performance" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold" data-lang-en="Google Search Dominance" data-lang-ar="الهيمنة على بحث جوجل">Google Search Dominance</h3>
+                        <p class="text-sm text-gray-600" data-lang-en="3.71M impressions & 80.6K clicks for ToolsWorld.AI." data-lang-ar="3.71 مليون ظهور و 80.6 ألف نقرة لموقع ToolsWorld.AI.">3.71M impressions & 80.6K clicks for ToolsWorld.AI.</p>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover cursor-pointer" onclick="openModal('https://i.postimg.cc/gjS3cFYf/SEO-1.png')">
+                    <img src="https://i.postimg.cc/gjS3cFYf/SEO-1.png" alt="Competitor Analysis" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold" data-lang-en="Competitor Analysis" data-lang-ar="تحليل المنافسين">Competitor Analysis</h3>
+                        <p class="text-sm text-gray-600" data-lang-en="In-depth analysis of competitor backlink profiles and authority." data-lang-ar="تحليل معمق لملفات الباك لينك وسلطة المنافسين.">In-depth analysis of competitor backlink profiles and authority.</p>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover cursor-pointer" onclick="openModal('https://i.postimg.cc/wMThdTdX/SEO-2.png')">
+                    <img src="https://i.postimg.cc/wMThdTdX/SEO-2.png" alt="Content Gap Analysis" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold" data-lang-en="Content Gap Analysis" data-lang-ar="تحليل فجوات المحتوى">Content Gap Analysis</h3>
+                        <p class="text-sm text-gray-600" data-lang-en="Identifying keyword opportunities to dominate the market." data-lang-ar="تحديد فرص الكلمات المفتاحية للسيطرة على السوق.">Identifying keyword opportunities to dominate the market.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover cursor-pointer" onclick="openModal('https://i.postimg.cc/9fNCkYyp/Website-speed.jpg')">
+                    <img src="https://i.postimg.cc/9fNCkYyp/Website-speed.jpg" alt="Website Speed Optimization" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold" data-lang-en="Technical SEO Excellence" data-lang-ar="التميز في SEO التقني">Technical SEO Excellence</h3>
+                        <p class="text-sm text-gray-600" data-lang-en="Achieved 100/100 Desktop & 98/100 Mobile PageSpeed scores." data-lang-ar="تحقيق تقييم 100/100 لسطح المكتب و 98/100 للجوال على PageSpeed.">Achieved 100/100 Desktop & 98/100 Mobile PageSpeed scores.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover cursor-pointer" onclick="openModal('https://i.postimg.cc/J7NkpXZ9/1700351293447-1.jpg')">
+                    <img src="https://i.postimg.cc/J7NkpXZ9/1700351293447-1.jpg" alt="Facebook Ad Performance" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold" data-lang-en="Efficient Ad Spend" data-lang-ar="إنفاق إعلاني فعال">Efficient Ad Spend</h3>
+                        <p class="text-sm text-gray-600" data-lang-en="56% lower cost per result on Facebook Ads vs peers." data-lang-ar="تكلفة أقل بنسبة 56% لكل نتيجة على إعلانات فيسبوك مقارنة بالمنافسين.">56% lower cost per result on Facebook Ads vs peers.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover cursor-pointer" onclick="openModal('https://i.postimg.cc/d06NjGhj/The-Udemy-course.png')">
+                    <img src="https://i.postimg.cc/d06NjGhj/The-Udemy-course.png" alt="Udemy Course" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold" data-lang-en="Knowledge Sharing" data-lang-ar="مشاركة المعرفة">Knowledge Sharing</h3>
+                        <p class="text-sm text-gray-600" data-lang-en="Created a 5.0-star rated Udemy course with 86+ students." data-lang-ar="إنشاء دورة على يوديمي بتقييم 5.0 نجوم وأكثر من 86 طالب.">Created a 5.0-star rated Udemy course with 86+ students.</p>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover cursor-pointer" onclick="openModal('https://i.postimg.cc/mZHwBhMw/1725129976647-1.jpg')">
+                    <img src="https://i.postimg.cc/mZHwBhMw/1725129976647-1.jpg" alt="MyHome US Sales" class="w-full h-48 object-cover object-top">
+                    <div class="p-4">
+                        <h3 class="font-bold" data-lang-en="MyHome US E-commerce SEO" data-lang-ar="SEO لمتجر MyHome في أمريكا">MyHome US E-commerce SEO</h3>
+                        <p class="text-sm text-gray-600" data-lang-en="Led SEO campaign targeting the US market for MyHome's e-commerce." data-lang-ar="قيادة حملة SEO تستهدف السوق الأمريكي لمتجر MyHome الإلكتروني.">Led SEO campaign targeting the US market for MyHome's e-commerce.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover cursor-pointer" onclick="openModal('https://i.postimg.cc/zfQC11G6/1725130214365-1.jpg')">
+                    <img src="https://i.postimg.cc/zfQC11G6/1725130214365-1.jpg" alt="Google Business Profile" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold" data-lang-en="Local SEO Impact" data-lang-ar="التأثير في SEO المحلي">Local SEO Impact</h3>
+                        <p class="text-sm text-gray-600" data-lang-en="~5.9K profile views & ~8.4K actions on Google Business Profile." data-lang-ar="~5.9 ألف مشاهدة للملف الشخصي و ~8.4 ألف إجراء على Google Business.">~5.9K profile views & ~8.4K actions on Google Business Profile.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white text-center p-6">
+        <p data-lang-en="© 2025 Khalid Bekhet. All Rights Reserved." data-lang-ar="© 2025 خالد بخيت. جميع الحقوق محفوظة.">© 2025 Khalid Bekhet. All Rights Reserved.</p>
+        <p class="text-sm text-gray-400 mt-1" data-lang-en="Interactive portfolio designed to showcase expertise and results." data-lang-ar="بورتفوليو تفاعلي مصمم لعرض الخبرات والنتائج.">Interactive portfolio designed to showcase expertise and results.</p>
+    </footer>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="modal fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none">
+        <div class="modal-content bg-white p-2 rounded-lg shadow-2xl max-w-4xl max-h-full transform scale-95">
+            <img id="modal-img" src="" alt="Portfolio evidence" class="max-w-full max-h-[85vh] object-contain">
+        </div>
+        <button onclick="closeModal()" class="absolute top-4 right-4 text-white text-4xl font-bold">&times;</button>
+    </div>
+
+    <script>
+        const langSwitcher = document.getElementById('lang-switcher');
+        let currentLang = 'en';
+
+        function switchLanguage(lang) {
+            const elements = document.querySelectorAll('[data-lang-en], [data-lang-ar]');
+            elements.forEach(el => {
+                const text = el.getAttribute(`data-lang-${lang}`);
+                if (text) {
+                    el.innerText = text;
+                }
+            });
+
+            if (lang === 'ar') {
+                document.documentElement.lang = 'ar';
+                document.documentElement.dir = 'rtl';
+                document.body.classList.add('cairo');
+                document.body.classList.remove('inter');
+                langSwitcher.innerText = 'English';
+            } else {
+                document.documentElement.lang = 'en';
+                document.documentElement.dir = 'ltr';
+                document.body.classList.add('inter');
+                document.body.classList.remove('cairo');
+                langSwitcher.innerText = 'العربية';
+            }
+        }
+
+        langSwitcher.addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            switchLanguage(currentLang);
+        });
+
+        // Initialize with English
+        switchLanguage('en');
+
+        // Modal functionality
+        const modal = document.getElementById('image-modal');
+        const modalImg = document.getElementById('modal-img');
+
+        function openModal(imgSrc) {
+            modalImg.src = imgSrc;
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.querySelector('.modal-content').classList.remove('scale-95');
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.querySelector('.modal-content').classList.add('scale-95');
+        }
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                closeModal();
+            }
+        });
+
+        // Animation on Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    
+                    // Number counting animation
+                    const counters = entry.target.querySelectorAll('[data-count]');
+                    counters.forEach(counter => {
+                        const target = +counter.getAttribute('data-count');
+                        if (counter.innerText !== String(target)) { // Prevent re-animating
+                             let current = 0;
+                             const increment = target / 100;
+
+                             const updateCounter = () => {
+                                 if (current < target) {
+                                     current += increment;
+                                     if (target > 1000000) {
+                                         counter.innerText = (current / 1000000).toFixed(2) + 'M';
+                                     } else if (target > 1000) {
+                                         counter.innerText = (current / 1000).toFixed(1) + 'K';
+                                     }
+                                     else {
+                                        counter.innerText = Math.ceil(current);
+                                     }
+                                     requestAnimationFrame(updateCounter);
+                                 } else {
+                                     if (target > 1000000) {
+                                         counter.innerText = (target / 1000000).toFixed(2) + 'M';
+                                     } else if (target > 1000) {
+                                         counter.innerText = (target / 1000).toFixed(1) + 'K';
+                                     } else if (target === 56) {
+                                         counter.innerHTML = `-${target}<span class="text-2xl">%</span>`;
+                                     }
+                                     else {
+                                        counter.innerText = target;
+                                     }
+                                 }
+                             };
+                             updateCounter();
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+
+    </script>
+</body>
+</html>
